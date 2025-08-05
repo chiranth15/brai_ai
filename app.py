@@ -107,7 +107,7 @@ if choice == steps[0]:
                 steps_num=steps_num
             )
             if st.session_state.image_url:
-                st.image(st.session_state.image_url, caption="Generated Image", use_column_width=True)
+                st.image(st.session_state.image_url, caption="Generated Image", use_container_width=True)
 
 elif choice == steps[1]:
     st.subheader("✂️ Cutout Product")
@@ -122,30 +122,30 @@ elif choice == steps[1]:
 
 elif choice == steps[2]:
     st.subheader("🔍 Enhance Image Resolution")
-    st.image(st.session_state.cutout_url, caption="Cutout Image", use_column_width=True, width=700)
+    st.image(st.session_state.cutout_url, caption="Cutout Image", use_container_width=True, width=700)
     if st.session_state.cutout_url:
         if st.button("Enhance Resolution"):
             st.session_state.res_url = increase_resolution(st.session_state.cutout_url)
             if st.session_state.res_url:
-                st.image(st.session_state.res_url, caption="High Resolution Image", use_column_width=True)
+                st.image(st.session_state.res_url, caption="High Resolution Image", use_container_width=True)
     else:
         st.warning("Please complete cutout step first.")
 
 elif choice == steps[3]:
     st.subheader("📦 Generate Packshot")
     if st.session_state.res_url:
-        st.image(st.session_state.res_url, caption="Resolution Enhanced Image", use_column_width=True, width=700)
+        st.image(st.session_state.res_url, caption="Resolution Enhanced Image", use_container_width=True, width=700)
         if st.button("Generate Packshot"):
             st.session_state.packshot_url = generate_packshot(st.session_state.res_url)
         if st.session_state.packshot_url:
-            st.image(st.session_state.packshot_url, caption="Product Packshot", use_column_width=True)
+            st.image(st.session_state.packshot_url, caption="Product Packshot", use_container_width=True)
     else:
         st.warning("Please increase resolution first.")
 
 elif choice == steps[4]:
     st.subheader("🌓 Add Shadow")
     if st.session_state.packshot_url:
-        st.image(st.session_state.packshot_url, caption="Product Packshot", use_column_width=True, width=700)
+        st.image(st.session_state.packshot_url, caption="Product Packshot", use_container_width=True, width=700)
 
         with st.form("shadow_form"):
             col1, col2, col3 = st.columns(3)
@@ -183,7 +183,7 @@ elif choice == steps[4]:
                 )
 
         if st.session_state.shadow_url:
-            st.image(st.session_state.shadow_url, caption="Shadow Added", use_column_width=True)
+            st.image(st.session_state.shadow_url, caption="Shadow Added", use_container_width=True)
     else:
         st.warning("Please create packshot first.")
 
@@ -191,12 +191,12 @@ elif choice == steps[4]:
 elif choice == steps[5]:
     st.subheader("🌄 Generate Lifestyle Shot")
     if st.session_state.shadow_url:
-        st.image(st.session_state.shadow_url, caption="Shadow Added", use_column_width=True, width=700)
+        st.image(st.session_state.shadow_url, caption="Shadow Added", use_container_width=True, width=700)
         if st.button("Generate Lifestyle Shot"):
             st.session_state.lifestyle_url = generate_lifestyle(st.session_state.shadow_url)
 
             if st.session_state.lifestyle_url:
-                st.image(st.session_state.lifestyle_url, caption="Lifestyle Shot", use_column_width=True)
+                st.image(st.session_state.lifestyle_url, caption="Lifestyle Shot", use_container_width=True)
 
     else:
         st.warning("Please add shadow first.")
